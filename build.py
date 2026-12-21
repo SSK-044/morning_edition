@@ -21,6 +21,10 @@ JUNK_KEYWORDS = [
     "ratings report", "tv ratings", "sweepstakes", "giveaway",
 ]
 
+WATCHLIST = [
+    "Hannah Waddingham", "F1", "Ted Lasso", "documentary", "Козолуп", "Kozolup", "museum", "Tartu",
+]
+
 FEEDS = {
     "world": [
         ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
@@ -46,6 +50,14 @@ FEEDS = {
     ],
     "longread": [
         ("Aeon", "https://aeon.co/feed.rss"),
+        ("Longreads", "https://longreads.com/feed/"),
+        ("Public Domain Review", "https://publicdomainreview.org/rss.xml"),
+        ("Psyche", "https://psyche.co/feed.atom"),
+        ("New Yorker", "https://newyorker.com/feed/"),
+    ],
+    "watchlist": [
+        ("Радар (EN)", "https://news.google.com/rss/search?q=%22Hannah+Waddingham%22+OR+%22Museum%22+OR+%22Kozolup%22+OR+%22F1%22+OR+%22documentary%22+OR+%22festival%22+OR+%22Ted+Lasso%22+OR+%22Tartu%22&hl=en&gl=US&ceid=US:en"),
+        ("Радар (UA)", "https://news.google.com/rss/search?q=%22музей%22+OR+%22Козолуп%22+OR+%22Хранителі+музеїв%22+OR+%22Хмельницький%22+OR+%22Київ%22&hl=uk&gl=UA&ceid=UA:uk"),
     ],
 }
 
@@ -94,7 +106,7 @@ def fetch_nbu_rates():
     return rates
 
 
-def fetch_feeds(limit_per_feed=18):
+def fetch_feeds(limit_per_feed=40):
     collected = {}
     for section, sources in FEEDS.items():
         items = []
@@ -127,12 +139,14 @@ def edit_with_gemini(news_data):
 Оціни кожну новину подумки від 1 до 10 і бери ТІЛЬКИ ті, що мають 7+ балів:
 - ІГНОРУЙ (шлак): плітки про зірок, чутки без підтвердження, дрібні тизери/постери, "10 фактів про", рейтинги переглядів за вихідні, прохідні прес-релізи, рекламу та дублікати (об'єднуй в 1 пункт із найкращим посиланням).
 - БЕРИ (важливо):
-  * world (до 3): геополітика, великі рішення урядів, економічні й безпекові зсуви.
-  * ukraine (до 3): головні події українського контексту.
-  * culture (до 3): знакові виставки, музейні проєкти, важливі знахідки, культурні відкриття/втрати.
+  * world (до 5): геополітика, великі рішення урядів, економічні й безпекові зсуви.
+  * ukraine (до 5): головні події українського контексту.
+  * culture (до 5): знакові виставки, музейні проєкти, важливі знахідки, культурні відкриття/втрати.
   * cinema_photo (3-4): головні новини кіно- і телеіндустрії — підтверджені нові фільми та серіали, угоди студій, стрімінги, кастинги, страйки/правила індустрії, перемоги й прем'єри фестивалів із Deadline/IndieWire, критика та великі фотоконкурси.
   * estonia (до 3): важливі події в Естонії/Тарту, оборона, інфраструктура та БУДЬ-ЯКІ сигнали по лінії Естонія–Росія / НАТО.
   * longread (1): одне глибоке есе чи стаття "на подумати" (до 15 хв читання) з несподіваної теми.
+
+  Пріоритетний список тем і людей (якщо трапляється новина про це — обов’язково став їй вищий пріоритет і включай у випуск): {", ".join(WATCHLIST)}
 
 Поверни ЛИШЕ валідний JSON такої структури:
 {{
