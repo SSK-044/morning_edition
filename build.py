@@ -48,6 +48,12 @@ FEEDS = {
         ("ERR News", "https://news.err.ee/rss"),
         ("ERR Uudised", "https://www.err.ee/rss"),
     ],
+    "tech": [
+        ("PetaPixel", "https://petapixel.com/feed/"),
+        ("DPReview", "https://www.dpreview.com/feeds/news.xml"),
+        ("The Verge", "https://www.theverge.com/rss/index.xml"),
+        ("Ars Technica", "https://feeds.feedburner.com/arstechnica/index"),
+    ],
     "longread": [
         ("Aeon", "https://aeon.co/feed.rss"),
         ("Longreads", "https://longreads.com/feed/"),
@@ -106,7 +112,7 @@ def fetch_nbu_rates():
     return rates
 
 
-def fetch_feeds(limit_per_feed=30):
+def fetch_feeds(limit_per_feed=20):
     collected = {}
     for section, sources in FEEDS.items():
         items = []
@@ -134,6 +140,8 @@ def edit_with_gemini(news_data):
 Ти суворий випусковий редактор ранкової газети в стилі The New Yorker українською мовою.
 Твоя головна задача — відсіяти шлак і залишити лише справді важливе.
 КРИТИЧНО: використовуй ТІЛЬКИ реальні `link` із вхідних даних. НЕ вигадуй URL.
+КРИТИЧНО ПРО МОВУ: УСІ заголовки (`title`) та короткі перекази (`summary`) з англомовних і естонськомовних джерел (особливо ERR Uudised / ERR News) ОБОВ'ЯЗКОВО перекладай на живу українську мову. 
+У фінальному JSON не повинно залишитися жодного заголовка чи опису естонською або англійською (крім власних назв брендів і фільмів).
 ПРАВИЛО ЯКОСТІ: краще 1-2 справді важливі новини, ніж 4 посередні. Якщо за темою сьогодні нічого значного немає — повертай порожній список [].
 
 Оціни кожну новину подумки від 1 до 10 і бери ТІЛЬКИ ті, що мають 7+ балів:
@@ -144,10 +152,11 @@ def edit_with_gemini(news_data):
   * culture (до 5): знакові виставки, музейні проєкти, важливі знахідки, культурні відкриття/втрати.
   * cinema_photo (3-4): головні новини кіно- і телеіндустрії — підтверджені нові фільми та серіали, угоди студій, стрімінги, кастинги, страйки/правила індустрії, перемоги й прем'єри фестивалів із Deadline/IndieWire, критика та великі фотоконкурси.
   * estonia (до 3): важливі події в Естонії/Тарту, оборона, інфраструктура та БУДЬ-ЯКІ сигнали по лінії Естонія–Росія / НАТО.
+  * tech (2-3): нові камери, об'єктиви, кіно- та фототехнології, софт для монтажу й обробки, а також цікаві технологічні новинки без реклами й дрібних гаджет-розпродажів.
   * longread (1): одне глибоке есе чи стаття "на подумати" (до 15 хв читання) з несподіваної теми.
 
  ПРАВИЛО НАПОВНЕННЯ:
-1. Спочатку збери ПОВНОЦІННИЙ штатний випуск для КОЖНОЇ рубрики незалежно від ключових слів (world: 3, ukraine: 3, culture: 3, cinema_photo: 3-4, estonia: 3, longread: 1). Ігноруй очевидний шлак, рекламу, плітки й дублі, але не залишай рубрики порожніми, якщо є нормальні актуальні новини.
+1. Спочатку збери ПОВНОЦІННИЙ штатний випуск для КОЖНОЇ рубрики незалежно від ключових слів (world: 5, ukraine: 5, culture: 5, cinema_photo: 3-4, estonia: 3, longread: 1). Ігноруй очевидний шлак, рекламу, плітки й дублі, але не залишай рубрики порожніми, якщо є нормальні актуальні новини.
 2. Ключові слова (WATCHLIST) — це ДОДАТКОВИЙ бонус, а НЕ фільтр. Якщо в будь-якій стрічці (включно з watchlist) трапляється згадка з цього списку — просто ДОДАЙ її понад базову кількість у відповідну рубрику (або в найбільш підходящу за темою).
 Список WATCHLIST: {", ".join(WATCHLIST)}
 
@@ -160,6 +169,7 @@ def edit_with_gemini(news_data):
   "culture": [{{"title": "...", "summary": "1-2 речення", "source": "...", "link": "..."}}],
   "cinema_photo": [{{"title": "...", "summary": "1-2 речення", "source": "...", "link": "..."}}],
   "estonia": [{{"title": "...", "summary": "1-2 речення", "source": "...", "link": "..."}}],
+  "tech": [{{"title": "...", "summary": "1-2 речення", "source": "...", "link": "..."}}],
   "longread": {{"title": "...", "why_read": "Чому варто прочитати (до 15 хв)", "source": "...", "link": "..."}}
 }}
 
@@ -260,6 +270,7 @@ def main():
         "{{CULTURE_HTML}}": render_items(edition.get("culture", [])),
         "{{CINEMA_PHOTO_HTML}}": render_items(edition.get("cinema_photo", [])),
         "{{ESTONIA_HTML}}": render_items(edition.get("estonia", [])),
+        "{{TECH_HTML}}": render_items(edition.get("tech", [])),
         "{{LONGREAD_HTML}}": render_items(longread_items),
     }
     for key, val in replacements.items():
