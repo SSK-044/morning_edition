@@ -2,7 +2,7 @@ name: Daily Morning Edition
 
 on:
   schedule:
-    - cron: "0 5 * * *" # ~07:00 взимку (EET) / ~08:00 влітку (EEST)
+    - cron: "15 8 * * *" # ~10:15 взимку (EET) / ~11:15 влітку (EEST)
   workflow_dispatch:
 
 permissions:
