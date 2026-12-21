@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>тук тук. ранкова газета</title>
+  <!-- Google Fonts: Oswald (вузький гротеск), Playfair Display (заголовки), Lora (основний текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --desk-bg: #e9e5dc;
+      --paper-bg: #f5f3ee;
+      --card-bg: #faf8f4;
+      --ink: #161614;
+      --muted: #5d5b54;
+      --border: #d4d0c7;
+      --accent: #b94a3e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--desk-bg);
+      color: var(--ink);
+      font-family: "Lora", Georgia, serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* На десктопі — акуратна мобільна стрічка 430px по центру; на телефоні — на всю ширину */
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--paper-bg);
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 20px 12px;
+      }
+      .phone-frame {
+        min-height: calc(100vh - 40px);
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 30px rgba(22, 22, 20, 0.08);
+      }
+    }
+
+    /* ===== 1. ШАПКА (MASTHEAD) ===== */
+    .masthead {
+      text-align: center;
+      padding: 8px 4px 14px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .masthead-sub {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .masthead h1 {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(2rem, 9.5vw, 2.55rem);
+      font-weight: 700;
+      text-transform: lowercase;
+      letter-spacing: -0.02em;
+      line-height: 0.98;
+      color: var(--ink);
+    }
+
+    .masthead-meta {
+      margin-top: 10px;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ===== 2. МЕТЕОРОЛОГІЯ ===== */
+    .weather-card {
+      background-color: var(--ink);
+      color: var(--paper-bg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .weather-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .weather-temp {
+      font-family: "Oswald", sans-serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .weather-desc {
+      font-size: 0.84rem;
+      line-height: 1.38;
+      color: #e6e2d8;
+    }
+
+    .weather-label {
+      display: block;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b9b3a6;
+      margin-bottom: 2px;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #353530;
+      padding-top: 10px;
+      text-align: center;
+    }
+
+    .weather-cell {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #b9b3a6;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .weather-cell + .weather-cell {
+      border-left: 1px solid #353530;
+    }
+
+    .weather-cell strong {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #faf8f4;
+    }
+
+    /* ===== 3. КАРТКИ НОВИН ===== */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-accent {
+      border: 1.5px solid var(--accent);
+      background-color: #fcfaf7;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kicker {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .kicker-accent {
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 5px;
+    }
+
+    /* Кнопка-перемикач фото для тесту */
+    .toggle-btn {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toggle-btn:hover,
+    .toggle-btn:active {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Контейнер для фото 16:10 */
+    .news-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #e6e2d8;
+      border: 1px solid var(--border);
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .news-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(18%) contrast(1.04);
+    }
+
+    .news-media.is-hidden {
+      display: none;
+    }
+
+    .lead-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .item-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.16rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .news-text {
+      font-size: 0.88rem;
+      line-height: 1.52;
+      color: #2f2e2a;
+    }
+
+    .source-link {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid #e7e3da;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .source-link:hover,
+    .source-link:active {
+      color: var(--accent);
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ===== 5. ФУТЕР ===== */
+    .footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-frame">
+
+    <!-- 1. ШАПКА ГАЗЕТИ -->
+    <header class="masthead">
+      <div class="masthead-sub">Персональний ранковий випуск</div>
+      <h1>тук тук. ранкова газета</h1>
+      <div class="masthead-meta">
+        Понеділок, 21 грудня 2026 · Випуск №01 · Тарту
+      </div>
+    </header>
+
+    <!-- API: OPEN-METEO -->
+    <section class="weather-card" aria-label="Метеорологія">
+      <div class="weather-top">
+        <div class="weather-temp">-3°C</div>
+        <div class="weather-desc">
+          <span class="weather-label">Метеорологія · Тарту</span>
+          Хмарно, можливий легкий сніг ввечері, вітер 4 м/с.
+        </div>
+      </div>
+      <div class="weather-grid">
+        <div class="weather-cell">Ранок<strong>-4°</strong></div>
+        <div class="weather-cell">День<strong>-2°</strong></div>
+        <div class="weather-cell">Вечір<strong>-5°</strong></div>
+        <div class="weather-cell">Опади<strong>20%</strong></div>
+      </div>
+    </section>
+
+    <!-- RSS: LEAD_NEWS -->
+    <article class="card">
+      <div class="card-head">
+        <span class="kicker">Головна новина дня</span>
+        <button
+          type="button"
+          class="toggle-btn"
+          id="toggle-media-btn"
+          aria-pressed="true"
+          onclick="toggleLeadMedia()"
+        >
+          Сховати фото
+        </button>
+      </div>
+
+      <!-- Якщо RSS віддає фото — підставляється у src; при помилці контейнер ховається -->
+      <div class="news-media" id="lead-media">
+        <img
+          src="https://placehold.co/640x400/e6e2d8/161614?text=RSS+OG%3AIMAGE"
+          alt="Ілюстрація до головної новини"
+          onerror="this.parentElement.classList.add('is-hidden')"
+        />
+      </div>
+
+      <h2 class="lead-title">
+        Короткий і виразний заголовок головної події, яка сьогодні визначає ранок
+      </h2>
+      <p class="news-text">
+        Тут AI-редактор підставляє 2–3 змістовні речення без води: що саме сталося, чому це важливо і що зміниться далі. Фото вище підтягується автоматично з RSS-стрічки, а без нього картка залишається такою ж охайною.
+      </p>
+      <a class="source-link" href="#lead-news">
+        <span>Джерело: RSS / Назва медіа</span>
+        <span>→</span>
+      </a>
+    </article>
+
+    <!-- RSS: FEED_ITEMS -->
+    <section class="feed-list" aria-label="Стрічка новин">
+
+      <article class="card card-accent">
+        <span class="kicker kicker-accent">Культура та медіа</span>
+        <h3 class="item-title">Заголовок важливої культурної події або нового медіарелізу</h3>
+        <p class="news-text">
+          Короткий переказ головної думки в одному-двох реченнях без інформаційного шуму.
+        </p>
+        <a class="source-link" href="#culture">
+          <span>Джерело</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="kicker">Україна</span>
+        <h3 class="item-title">Головна ранкова новина дня</h3>
+        <p class="news-text">
+          Ключовий факт, цифра або рішення, про яке варто знати вже з першої кави.
+        </p>
+        <a class="source-link" href="#ukraine">
+          <span>Джерело</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="kicker">Світ</span>
+        <h3 class="item-title">Ключова міжнародна подія за останню добу</h3>
+        <p class="news-text">
+          Стислий підсумок того, що сталося у світі та як це впливає на порядок денний.
+        </p>
+        <a class="source-link" href="#world">
+          <span>Джерело</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="kicker">Естонія</span>
+        <h3 class="item-title">Місцева новина або важлива подія в Тарту</h3>
+        <p class="news-text">
+          Коротке зведення з локальних стрічок новин на сьогодні.
+        </p>
+        <a class="source-link" href="#estonia">
+          <span>Джерело</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="kicker">Кіно і фото</span>
+        <h3 class="item-title">Анонс прем’єри, виставки або фотофестивалю</h3>
+        <p class="news-text">
+          Тематична добірка з твоїх обраних RSS-джерел про кіно та візуальну культуру.
+        </p>
+        <a class="source-link" href="#cinema">
+          <span>Джерело</span>
+          <span>→</span>
+        </a>
+      </article>
+
+    </section>
+
+    <!-- 5. ФУТЕР -->
+    <footer class="footer">
+      <span>тук тук. ранкова газета</span>
+      <span>Зібрано автоматично · RSS + Open-Meteo</span>
+    </footer>
+
+  </main>
+
+  <script>
+    /**
+     * Перемикач видимості фото в головній новині для тестування вигляду
+     * картки з RSS-зображенням і без нього.
+     */
+    function toggleLeadMedia() {
+      const media = document.getElementById("lead-media");
+      const btn = document.getElementById("toggle-media-btn");
+      if (!media || !btn) return;
+
+      const isHidden = media.classList.toggle("is-hidden");
+      btn.textContent = isHidden ? "Показати фото" : "Сховати фото";
+      btn.setAttribute("aria-pressed", String(!isHidden));
+    }
+  </script>
+</body>
+</html>
