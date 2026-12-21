@@ -157,10 +157,14 @@ def edit_with_gemini(news_data):
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    resp = requests.post(api_url, json=payload, timeout=60)
-    resp.raise_for_status()
-    raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(raw_text)
+    for attempt in range(3):
+        resp = requests.post(api_url, json=payload, timeout=60)
+        if resp.status_code in (429, 500, 503) and attempt < 2:
+            time.sleep(10 * (attempt + 1))
+            continue
+        resp.raise_for_status()
+        raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+        return json.loads(raw_text)
 
 
 def render_items(items):
