@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>тук тук. ранкова газета</title>
-  <!-- Google Fonts: Oswald (вузький гротеск), Playfair Display (заголовки), Lora (основний текст) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -38,7 +37,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* На десктопі — акуратна мобільна стрічка 430px по центру; на телефоні — на всю ширину */
     .phone-frame {
       width: 100%;
       max-width: 430px;
@@ -99,7 +97,7 @@
       color: var(--muted);
     }
 
-    /* ===== 2. МЕТЕОРОЛОГІЯ ===== */
+    /* ===== 2. МЕТЕОРОЛОГІЯ ТА КУРС ===== */
     .weather-card {
       background-color: var(--ink);
       color: var(--paper-bg);
@@ -109,24 +107,9 @@
       gap: 12px;
     }
 
-    .weather-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .weather-temp {
-      font-family: "Oswald", sans-serif;
-      font-size: 2.35rem;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
     .weather-desc {
-      font-size: 0.84rem;
-      line-height: 1.38;
+      font-size: 0.88rem;
+      line-height: 1.42;
       color: #e6e2d8;
     }
 
@@ -138,7 +121,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #b9b3a6;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .weather-grid {
@@ -151,7 +134,7 @@
 
     .weather-cell {
       font-family: "Oswald", sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #b9b3a6;
@@ -165,7 +148,7 @@
     }
 
     .weather-cell strong {
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: #faf8f4;
     }
@@ -177,19 +160,12 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .card-accent {
       border: 1.5px solid var(--accent);
       background-color: #fcfaf7;
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
 
     .kicker {
@@ -207,63 +183,11 @@
       padding-bottom: 5px;
     }
 
-    /* Кнопка-перемикач фото для тесту */
-    .toggle-btn {
-      font-family: "Oswald", sans-serif;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .toggle-btn:hover,
-    .toggle-btn:active {
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    /* Контейнер для фото 16:10 */
-    .news-media {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background-color: #e6e2d8;
-      border: 1px solid var(--border);
-      margin-top: 2px;
-      margin-bottom: 4px;
-    }
-
-    .news-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: grayscale(18%) contrast(1.04);
-    }
-
-    .news-media.is-hidden {
-      display: none;
-    }
-
     .lead-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       font-weight: 700;
-      line-height: 1.15;
-      color: var(--ink);
-    }
-
-    .item-title {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.16rem;
-      font-weight: 700;
-      line-height: 1.22;
+      line-height: 1.16;
       color: var(--ink);
     }
 
@@ -273,34 +197,68 @@
       color: #2f2e2a;
     }
 
-    .source-link {
-      margin-top: 4px;
-      padding-top: 8px;
-      border-top: 1px solid #e7e3da;
-      font-family: "Oswald", sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .source-link:hover,
-    .source-link:active {
-      color: var(--accent);
-    }
-
     .feed-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* ===== 5. ФУТЕР ===== */
+    /* Стилі для елементів, які підставляє build.py */
+    .ny-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid #e7e3da;
+    }
+
+    .ny-item:first-of-type {
+      padding-top: 2px;
+      border-top: none;
+    }
+
+    .ny-item h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.24;
+    }
+
+    .ny-item h3 a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ny-item h3 a:hover,
+    .ny-item h3 a:active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .ny-item p {
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: #2f2e2a;
+    }
+
+    .ny-source {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ny-empty {
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ===== 4. ФУТЕР ===== */
     .footer {
       margin-top: auto;
       padding-top: 14px;
@@ -326,124 +284,70 @@
       <div class="masthead-sub">Персональний ранковий випуск</div>
       <h1>тук тук. ранкова газета</h1>
       <div class="masthead-meta">
-        Понеділок, 21 грудня 2026 · Випуск №01 · Тарту
+        21.12.2026 · Тарту, Естонія
       </div>
     </header>
 
-    <!-- API: OPEN-METEO -->
-    <section class="weather-card" aria-label="Метеорологія">
-      <div class="weather-top">
-        <div class="weather-temp">-3°C</div>
-        <div class="weather-desc">
-          <span class="weather-label">Метеорологія · Тарту</span>
-          Хмарно, можливий легкий сніг ввечері, вітер 4 м/с.
-        </div>
+    <!-- 2. ПОГОДА, СОНЦЕ ТА КУРС НБУ -->
+    <section class="weather-card" aria-label="Метеорологія та курс">
+      <div class="weather-desc">
+        <span class="weather-label">Метеорологія · Тарту, Естонія</span>
+        6°C (від 2° до 6°C), опади 86%
       </div>
       <div class="weather-grid">
-        <div class="weather-cell">Ранок<strong>-4°</strong></div>
-        <div class="weather-cell">День<strong>-2°</strong></div>
-        <div class="weather-cell">Вечір<strong>-5°</strong></div>
-        <div class="weather-cell">Опади<strong>20%</strong></div>
+        <div class="weather-cell">Схід<strong>09:00</strong></div>
+        <div class="weather-cell">Захід<strong>15:21</strong></div>
+        <div class="weather-cell">EUR<strong>48.4</strong></div>
+        <div class="weather-cell">USD<strong>45.24</strong></div>
       </div>
     </section>
 
-    <!-- RSS: LEAD_NEWS -->
+    <!-- 3. ГОЛОВНА НОВИНА ДНЯ -->
     <article class="card">
-      <div class="card-head">
-        <span class="kicker">Головна новина дня</span>
-        <button
-          type="button"
-          class="toggle-btn"
-          id="toggle-media-btn"
-          aria-pressed="true"
-          onclick="toggleLeadMedia()"
-        >
-          Сховати фото
-        </button>
-      </div>
-
-      <!-- Якщо RSS віддає фото — підставляється у src; при помилці контейнер ховається -->
-      <div class="news-media" id="lead-media">
-        <img
-          src="https://placehold.co/640x400/e6e2d8/161614?text=RSS+OG%3AIMAGE"
-          alt="Ілюстрація до головної новини"
-          onerror="this.parentElement.classList.add('is-hidden')"
-        />
-      </div>
-
-      <h2 class="lead-title">
-        Короткий і виразний заголовок головної події, яка сьогодні визначає ранок
-      </h2>
-      <p class="news-text">
-        Тут AI-редактор підставляє 2–3 змістовні речення без води: що саме сталося, чому це важливо і що зміниться далі. Фото вище підтягується автоматично з RSS-стрічки, а без нього картка залишається такою ж охайною.
-      </p>
-      <a class="source-link" href="#lead-news">
-        <span>Джерело: RSS / Назва медіа</span>
-        <span>→</span>
-      </a>
+      <span class="kicker">Головна тема дня</span>
+      <h2 class="lead-title">Нові удари по Кримському мосту паралізували залізничне сполучення, а європейські розслідувальники вирушили до Сербії розслідувати диверсії.</h2>
+      <p class="news-text">Поки українські сили завдають чергових нищівних ударів по логістиці окупантів на півдні, міжнародна арена реагує на гібридні загрози та економічні виклики. Тим часом Естонія нарощує безпекові заходи на тлі тривожних сигналів щодо безпеки балтійського регіону.</p>
     </article>
 
-    <!-- RSS: FEED_ITEMS -->
+    <!-- 4. СТРІЧКА НОВИН -->
     <section class="feed-list" aria-label="Стрічка новин">
 
       <article class="card card-accent">
         <span class="kicker kicker-accent">Культура та медіа</span>
-        <h3 class="item-title">Заголовок важливої культурної події або нового медіарелізу</h3>
-        <p class="news-text">
-          Короткий переказ головної думки в одному-двох реченнях без інформаційного шуму.
-        </p>
-        <a class="source-link" href="#culture">
-          <span>Джерело</span>
-          <span>→</span>
-        </a>
+        <article class="ny-item"><h3><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQUm9ObHNEam1hYVZQQnJfcW1xV29NbzhwQmVHanp4bTNPc1ZoMk1NUEk3d1lCSk9Jc1ZtVmtCZnViekpWVDlWTG5zM1ZyZXk0Q01xWVRfMWtoS21yaXlBUklPdUg0WGdpTnE0V3B6M0kwNUdTNTJ2N1l4TTc2TmlNS3A0dVp2ZTN4OE9KejI4YV9WRkQ00gGgAUFVX3lxTE92WG5vN2VzVEV0U3VwYXZLYUEyc3cxMmFJb1FLRWQxWTg5RmUxMjgxU3NuYlIzRnRqNERaTS1zOHhzM0wzcDA0ZkhyeTFrNW01aEV0ZVBobENXWVY5Wnl0NDNaMTZ6N3J4WV93QzAyZVFYaVRJOVBpVU9TUFExajBPZTBmaWtiMXJhVzJuanlXaGdXSWZNQ1ZUWU1uN2xMMmk?oc=5" target="_blank" rel="noopener">У Дніпрі внаслідок російського удару пошкоджено культурний центр у пам'ятці архітектури</a></h3><p>Чергова атака агресора завдала руйнувань об'єкту культурної спадщини міста.</p><span class="ny-source">УП.Культура</span></article>
+<article class="ny-item"><h3><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOdDV2ZndkUnQ5Sk9PaXhNUjBpRTJ6VTBncHkzS1VQWXlFdmM1WmxiT0RweE1WdTVHekN3aFh3dzBpUWhWemw4Sm5hWXVWVlpHZVhkYTFlYkRpcDVrWk51VEJvRXpMeG50RGk0ejhwdjFmQk5wUEVLMGt6YnFWeENsTWNlYjJhQjc3bzdpSG9vNlBJN1VtbEYwODJvc09yMFFsZXpKUW5zQXBOUVBpS0M4amVB0gG-AUFVX3lxTFBvY0MtdXFGX3lHTDRNTjNUelQ0VTRkOVpfZ0pJWDhxdXo3RkdDejlENGRlaXVOZU9ZZ05udFg5cjgzRTdHUkRRRUNkZFZKQ0Vmaktya3Q4QnZzMWkyYktfTnhUQVdBeG8tNzJpZjlSQ1V0TEpPRGIxRTRWWlhvZXFNRFVBSm10NjYtdnhTWTlWa1hNUkJLQUdSeUF3YlNxMHUzSnBnYm1ZNVNldy1Ob3RmYWZVMjJCdGtzWXdmZWc?oc=5" target="_blank" rel="noopener">Оголошено переможців Національної премії кінокритиків «Кіноколо» 2026 року</a></h3><p>Українська кіноспільнота відзначила найкращі стрічки та кінематографістів року, що минає.</p><span class="ny-source">УП.Культура</span></article>
       </article>
 
       <article class="card">
         <span class="kicker">Україна</span>
-        <h3 class="item-title">Головна ранкова новина дня</h3>
-        <p class="news-text">
-          Ключовий факт, цифра або рішення, про яке варто знати вже з першої кави.
-        </p>
-        <a class="source-link" href="#ukraine">
-          <span>Джерело</span>
-          <span>→</span>
-        </a>
+        <article class="ny-item"><h3><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5Ed3lBWlZnR3lTZ0JPOWdBckcyall2TlhHaFJ5TEowLWRXVmhzT2JMMUl4V3dlTFl1UHBZSmRTaTBHYXJ0RE1JSURfZzBrVEdueFUtcWFuemUtRmU4cE1ubzNOM2RFcGdtVlByQTRYaDBZMTFSUk9CZy15NHBzb28?oc=5" target="_blank" rel="noopener">Україна очікує на новий транш від МВФ у розмірі майже 1,6 мільярда доларів</a></h3><p>Фінансова підтримка від міжнародних партнерів залишається ключовою для стабілізації державного бюджету.</p><span class="ny-source">LB.ua</span></article>
+<article class="ny-item"><h3><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQOG1JakdFeHJRU01Sd2pxeXlRa09ENkkwZlVxZk5VXzdEWUphT2ZiOHhQSHNSZEx2RnhqeExTYUQxb3NiUWttcnphb0RLRnhueFFDUUJOclVhUlRmdlZlQkRhM1dyMXRMWi1uVkFCYXZlSWVjUUNJWFpYQ09naTJ4ZmlFRXd4Z3dvM3ZYejYwdm9tWDV4TEQwbHU3N2bSAaIBQVVfeXFMTU0zNV9HRHp4dWp2cE5LTXBJbUgzMm81YlFuX2hPT1p0b1lTOXY2WExxdnpqZEkwUmJEbmJMUkJUbUc4eC1fSk1ILTUxMS00V3AwSWRvdm5TUWJOQ2k0NUdCcFBHSTJiSGdrX1VyX3VJZm9WRklCNlI0bm1TbEZjai0yZXBwFsdGVDWw?oc=5" target="_blank" rel="noopener">Зеленський анонсував нові кадрові рішення в дипломатичному корпусі</a></h3><p>Глава держави готує оновлення на ключових напрямках зовнішньополітичного відомства.</p><span class="ny-source">24 Канал</span></article>
       </article>
 
       <article class="card">
         <span class="kicker">Світ</span>
-        <h3 class="item-title">Ключова міжнародна подія за останню добу</h3>
-        <p class="news-text">
-          Стислий підсумок того, що сталося у світі та як це впливає на порядок денний.
-        </p>
-        <a class="source-link" href="#world">
-          <span>Джерело</span>
-          <span>→</span>
-        </a>
+        <article class="ny-item"><h3><a href="https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo" target="_blank" rel="noopener">Українські удари зупинили залізничний рух через Кримський міст</a></h3><p>Наслідки чергової атаки змусили окупаційну владу призупинити залізничне сполучення через Керченську переправу для перевірки конструкцій.</p><span class="ny-source">BBC World</span></article>
+<article class="ny-item"><h3><a href="https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts" target="_blank" rel="noopener">Європейські слідчі допоможуть Сербії розслідувати вибухи на заводі</a></h3><p>Команда Євроюсту долучиться до місцевих прокурорів задля перевірки версій щодо можливого саботажу та залучення російських спецслужб.</p><span class="ny-source">The Guardian</span></article>
+<article class="ny-item"><h3><a href="https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia" target="_blank" rel="noopener">Сенат США ухвалив законопроєкт про експортний контроль на тлі побоювань щодо чипів Nvidia</a></h3><p>Законодавці прагнуть остаточно закрити лазівки для доступу Китаю до передових американських технологій.</p><span class="ny-source">The Guardian</span></article>
       </article>
 
       <article class="card">
-        <span class="kicker">Естонія</span>
-        <h3 class="item-title">Місцева новина або важлива подія в Тарту</h3>
-        <p class="news-text">
-          Коротке зведення з локальних стрічок новин на сьогодні.
-        </p>
-        <a class="source-link" href="#estonia">
-          <span>Джерело</span>
-          <span>→</span>
-        </a>
+        <span class="kicker">Естонія та Тарту</span>
+        <article class="ny-item"><h3><a href="https://news.err.ee/1610230921/orthodox-church-refuses-to-remove-metropolitan-eugene-from-its-board" target="_blank" rel="noopener">Естонська православна церква відмовилася виключити митрополита Євгена з правління</a></h3><p>Попри вимоги Міністерства внутрішніх справ через відсутність у нього законного права на проживання в країні, церква наполягає на своєму рішенні.</p><span class="ny-source">ERR News</span></article>
+<article class="ny-item"><h3><a href="https://news.err.ee/1610230588/estonia-mulls-joining-uk-defense-procurement-program" target="_blank" rel="noopener">Естонія розглядає можливість приєднання до оборонної програми Великої Британії</a></h3><p>Країна веде переговори щодо участі в міжнародному британському проєкті оборонних закупівель задля посилення потенціалу.</p><span class="ny-source">ERR News</span></article>
+<article class="ny-item"><h3><a href="https://news.err.ee/1610230747/nato-aircrews-plan-christmas-week-flights-in-estonia-risking-sonic-booms" target="_blank" rel="noopener">НАТО почне різдвяні польоти винищувачів у повітряному просторі Естонії</a></h3><p>Авіація союзників проводитиме тренувальні польоти на низьких висотах, що може супроводжуватися звуковими бар'єрами.</p><span class="ny-source">ERR News</span></article>
       </article>
 
       <article class="card">
-        <span class="kicker">Кіно і фото</span>
-        <h3 class="item-title">Анонс прем’єри, виставки або фотофестивалю</h3>
-        <p class="news-text">
-          Тематична добірка з твоїх обраних RSS-джерел про кіно та візуальну культуру.
-        </p>
-        <a class="source-link" href="#cinema">
-          <span>Джерело</span>
-          <span>→</span>
-        </a>
+        <span class="kicker">Кіно, серіали та фото</span>
+        <article class="ny-item"><h3><a href="https://deadline.com/2026/12/dungeon-crawler-carl-franchise-movie-taika-waititi-tv-shows-1237255842/" target="_blank" rel="noopener">Студія NBCUniversal розширює всесвіт «Dungeon Crawler Carl» на великі екрани</a></h3><p>Окрім серіалу для Peacock, фентезійна франшиза отримає повноцінний повнометражний фільм у режисурі Тайки Вайтіті.</p><span class="ny-source">Deadline</span></article>
+<article class="ny-item"><h3><a href="https://deadline.com/2026/12/betty-gilpin-meryl-streep-the-corrections-1237255746/" target="_blank" rel="noopener">Бетті Гілпін приєдналася до Меріл Стріп у серіалі Netflix «The Corrections»</a></h3><p>Зірковий акторський склад екранізації знаменитого роману Джонатана Франзена поповнився володаркою премії «Еммі».</p><span class="ny-source">Deadline</span></article>
+<article class="ny-item"><h3><a href="https://deadline.com/2026/12/titanique-universal-deal-celine-dion-melissa-barrera-1237255849/" target="_blank" rel="noopener"> Universal та Bleecker Street придбали права на екранну версію мюзиклу «Titanique»</a></h3><p>Популярна бродвейська постановка з піснями Селін Діон готується до масштабного релізу в кінотеатрах.</p><span class="ny-source">Deadline</span></article>
+      </article>
+
+      <article class="card">
+        <span class="kicker">На подумати · до 15 хв</span>
+        <article class="ny-item"><h3><a href="https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us" target="_blank" rel="noopener">The hominin in the mirror</a></h3><p>Глибоке есе про те, як наукові відкриття та поп-культура формують наше уявлення про неандертальців і що це каже про сучасну людську ідентичність (близько 12-15 хв читання).</p><span class="ny-source">Aeon</span></article>
       </article>
 
     </section>
@@ -451,25 +355,9 @@
     <!-- 5. ФУТЕР -->
     <footer class="footer">
       <span>тук тук. ранкова газета</span>
-      <span>Зібрано автоматично · RSS + Open-Meteo</span>
+      <span>Зібрано автоматично · RSS + Open-Meteo + НБУ</span>
     </footer>
 
   </main>
-
-  <script>
-    /**
-     * Перемикач видимості фото в головній новині для тестування вигляду
-     * картки з RSS-зображенням і без нього.
-     */
-    function toggleLeadMedia() {
-      const media = document.getElementById("lead-media");
-      const btn = document.getElementById("toggle-media-btn");
-      if (!media || !btn) return;
-
-      const isHidden = media.classList.toggle("is-hidden");
-      btn.textContent = isHidden ? "Показати фото" : "Сховати фото";
-      btn.setAttribute("aria-pressed", String(!isHidden));
-    }
-  </script>
 </body>
 </html>
