@@ -176,6 +176,10 @@ def edit_with_gemini(news_data):
 Вхідні дані:
 {json.dumps(news_data, ensure_ascii=False)}
 """
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }
     models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"]
 
     last_error = None
