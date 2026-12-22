@@ -176,22 +176,25 @@ def edit_with_gemini(news_data):
 Вхідні дані:
 {json.dumps(news_data, ensure_ascii=False)}
 """
-    api_url = (
-        f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-3.5-flash-lite:generateContent?key={GEMINI_API_KEY}"
-    )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json"},
-    }
-    for attempt in range(3):
-        resp = requests.post(api_url, json=payload, timeout=60)
-        if resp.status_code in (429, 500, 503) and attempt < 2:
-            time.sleep(10 * (attempt + 1))
-            continue
-        resp.raise_for_status()
-        raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-        return json.loads(raw_text)
+    models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"]
+
+    last_error = None
+    for model in models:
+        api_url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent?key={GEMINI_API_KEY}"
+        )
+        for attempt in range(2):
+            resp = requests.post(api_url, json=payload, timeout=60)
+            if resp.status_code in (429, 500, 503):
+                last_error = resp
+                time.sleep(8 * (attempt + 1))
+                continue
+            resp.raise_for_status()
+            raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(raw_text)
+
+    last_error.raise_for_status()
 
 
 def render_items(items):
