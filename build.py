@@ -195,10 +195,19 @@ def edit_with_gemini(news_data):
                 time.sleep(8 * (attempt + 1))
                 continue
             resp.raise_for_status()
-            raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(raw_text)
+            raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+            if raw_text.startswith("```"):
+                raw_text = raw_text.strip("`").removeprefix("json").strip()
+            try:
+                return json.loads(raw_text)
+            except json.JSONDecodeError as err:
+                last_error = err
+                time.sleep(3)
+                continue
 
-    last_error.raise_for_status()
+    if hasattr(last_error, "raise_for_status"):
+        last_error.raise_for_status()
+    raise last_error
 
 
 def render_items(items):
