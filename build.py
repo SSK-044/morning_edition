@@ -137,7 +137,7 @@ def fetch_feeds(limit_per_feed=20):
 
 def edit_with_gemini(news_data):
     prompt = f"""
-    Сьогоднішня дата: {datetime.now().strftime('%d.%m.%Y')}.
+    Сьогоднішня дата: {datetime.datetime.now().strftime('%d.%m.%Y')}.
 Ти суворий випусковий редактор ранкової газети в стилі The New Yorker українською мовою.
 Твоя головна задача — відсіяти шлак і залишити лише справді важливе.
 КРИТИЧНО: використовуй ТІЛЬКИ реальні `link` із вхідних даних. НЕ вигадуй URL.
